@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS 설정 — NamuICT Research 블로그
+#
+# 이 파일을 고치면 GitHub Actions 가 사이트를 다시 빌드한다
+# (.github/workflows/deploy.yml 의 paths 에 "**.yml" 이 들어 있다).
+
+backend:
+  name: github
+  repo: namutechteam/blog
+  branch: main
+  # 토큰 로그인만 띄운다.
+  # "Sign In with GitHub" 버튼은 중계 서버(Cloudflare Worker)가 있어야 작동하는데
+  # 아직 안 띄웠으므로, 눌러도 실패하는 버튼을 보여주지 않는다.
+  # 나중에 Worker 를 띄우면 여기에 base_url 을 적고 oauth 를 추가하면 된다.
+  auth_methods: [token]
+
+# 검토 단계(초안 -> 검토 대기 -> Publish)는 두지 않는다.
+# 연구원 여러 명이 쓰고 관리자가 검토하는 상황을 전제한 기능인데
+# 지금은 관리자 혼자 쓰므로 단계만 늘린다.
+# 저장하면 main 에 바로 커밋되고, GitHub Actions 가 3분쯤 뒤 사이트에 반영한다.
+
+# 그림을 끌어다 놓으면 저장되는 곳과, 글 안에 적히는 경로.
+# 기존 글의 thumbnail 이 `assets/img/...` (앞 슬래시 없음) 형식이라 그대로 맞춘다.
+media_folder: /assets/img
+# 본문 마크다운의 ![](...) 는 Jekyll 이 주소를 고쳐 주지 않는다.
+# 사이트가 /blog 아래에 있으므로 여기에 /blog 를 직접 넣어야 그림이 보인다.
+# 나중에 전용 도메인을 사서 baseurl 을 비우면 이 값도 /assets/img 로 바꿔야 한다.
+# 대표 그림(thumbnail)은 템플릿이 relative_url 로 /blog 를 붙이므로
+# 그 칸만 아래에서 따로 지정한다 — 안 그러면 /blog/blog/... 가 된다.
+public_folder: /blog/assets/img
+
+slug:
+  # 한글이 파일 이름에 들어가면 Jekyll 빌드가 깨질 수 있다.
+  encoding: ascii
+  clean_accents: true
+
+output:
+  # 비워 둔 칸을 `tags: ''` 처럼 빈 값으로 적지 않고 아예 빼 버린다.
+  # 이걸 켜지 않으면 태그를 안 쓴 글에도 tags/categories/alt_url 이
+  # 빈 문자열로 들어가, 손으로 쓴 기존 글과 모양이 달라진다.
+  omit_empty_optional_fields: true
+
+collections:
+  # ---------------------------------------------------------------------------
+  # 영문 글
+  # ---------------------------------------------------------------------------
+  - name: posts_en
+    label: 글 (영문)
+    label_singular: 글 (영문)
+    description: 영문 글. 저장하면 Pull Request 로 들어갑니다.
+    folder: _posts
+    create: true
+    # _posts 에 영문·한국어가 섞여 있으므로 lang 값으로 목록을 나눈다.
+    filter: { field: lang, value: en }
+    # Jekyll 은 _posts 파일 이름이 YYYY-MM-DD-제목 형식이어야 인식한다.
+    # 주소를 사람이 짓지 않고 date 칸의 날짜·시각에서 자동으로 만든다.
+    # 예: 2026-12-08 15:30:42 -> 파일 2026-12-08-153042.md, 주소 /blog/2026/153042/
+    # 시·분·초까지 쓰는 이유: 사이트 permalink 가 /blog/:year/:title/ 이라
+    # 뒷부분이 한 해 안에서 겹치면 안 된다. 시분초면 겹칠 일이 없다.
+    slug: "{{date | date('YYYY-MM-DD-HHmmss')}}"
+    # 사이트 기본 permalink 가 /blog/:year/:title/ 이라 이 주소로 게시된다.
+    preview_path: "blog/{{year}}/{{date | date('HHmmss')}}/"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: 2026년, field: date, pattern: "2026" }
+    fields:
+      - { name: layout, widget: hidden, default: post }
+      - { name: lang, widget: hidden, default: en }
+      - { name: title, label: 제목, widget: string, required: false }
+      - {
+          name: date,
+          label: 날짜,
+          widget: datetime,
+          format: "YYYY-MM-DD HH:mm:ss",
+          default: "{{now}}",
+          # 필수로 둔다. 선택으로 바꾸면 "지우기" 단추가 붙는데,
+          # 이 값이 글 주소라서 비우면 안 된다. 대신 제목 옆 별표가 하나 남는다.
+          required: true,
+        }
+      - {
+          name: description,
+          label: 요약,
+          widget: text,
+          required: false,
+        }
+      - {
+          name: tags,
+          label: 키워드,
+          label_singular: 키워드,
+          # list 위젯은 한 줄에 하나씩 넣는다. 구분 기호를 설명할 필요가 없어진다.
+          # default 를 빈 목록으로 둬야 처음에 빈 줄이 하나 떠 있지 않다.
+          widget: list,
+          default: [],
+          required: false,
+        }
+      - {
+          name: categories,
+          label: 분류,
+          # 목록 맨 위 필터 버튼이 이 값에서 만들어진다.
+          # 직접 치게 두면 오타 하나로 버튼이 둘로 갈라지므로 고르게 한다.
+          # 아래 categories_en 목록에서 고르고, 없으면 + 로 그 자리에서 추가한다.
+          # value_field 를 title 로 둬서 파일 이름이 아니라 적힌 글자가 저장된다.
+          widget: relation,
+          collection: categories_en,
+          value_field: title,
+          display_fields: [title],
+          search_fields: [title],
+          multiple: true,
+          required: false,
+        }
+      - {
+          name: thumbnail,
+          label: 대표 그림,
+          public_folder: assets/img,
+          widget: image,
+          required: false,
+          hint: 카드 목록에 쓰입니다. 저작권 표기가 필요한 그림이면 글 안에 출처를 적으세요.,
+        }
+      - { name: toc, widget: hidden, default: { sidebar: right, collapse: expanded } }
+      - {
+          name: body,
+          label: 본문,
+          widget: markdown,
+          required: false,
+          # rich_text 를 먼저 둬서 기본 모드로 만든다 — 네이버 블로그처럼
+          # 보이는 대로 쓰는 화면이 먼저 뜬다.
+          # 단, 리치텍스트 모드는 표의 정렬 지정(|---:|)을 지운다 — Keap1 글이 쓰고 있다.
+          # Liquid 태그({% include figure.liquid %})도 raw 에서만 안전하다.
+          # 표나 Liquid 를 쓸 때는 화면 위 전환 버튼으로 raw 로 바꿔서 쓴다.
+          modes: [rich_text, raw],
+        }
+
+  # ---------------------------------------------------------------------------
+  # 한국어 글
+  # ---------------------------------------------------------------------------
+  - name: posts_ko
+    label: 글 (한국어)
+    label_singular: 글 (한국어)
+    description: 한국어 글. 저장하면 Pull Request 로 들어갑니다.
+    folder: _posts
+    create: true
+    filter: { field: lang, value: ko }
+    # 영문판과 같은 폴더를 쓰므로 파일 이름이 겹치지 않게 -ko 를 붙인다.
+    slug: "{{date | date('YYYY-MM-DD-HHmmss')}}-ko"
+    preview_path: "ko/blog/{{year}}/{{date | date('HHmmss')}}/"
+    # 파일 이름이 -ko 로 끝나므로 사이트 기본 permalink 로는 /blog/2026/...-ko/ 가 된다.
+    # 그래서 한국어 글은 permalink 를 직접 적어야 하는데,
+    # 이 옵션이 preview_path 값을 permalink 에 자동으로 써 준다.
+    permalink_field: true
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: layout, widget: hidden, default: post }
+      - { name: lang, widget: hidden, default: ko }
+      - { name: title, label: 제목, widget: string, required: false }
+      - {
+          name: date,
+          label: 날짜,
+          widget: datetime,
+          format: "YYYY-MM-DD HH:mm:ss",
+          default: "{{now}}",
+          # 필수로 둔다. 선택으로 바꾸면 "지우기" 단추가 붙는데,
+          # 이 값이 글 주소라서 비우면 안 된다. 대신 제목 옆 별표가 하나 남는다.
+          required: true,
+        }
+      - { name: description, label: 요약, widget: text, required: false }
+      - {
+          name: tags,
+          label: 키워드,
+          label_singular: 키워드,
+          widget: list,
+          default: [],
+          required: false,
+        }
+      - {
+          name: categories,
+          label: 분류,
+          widget: relation,
+          collection: categories_ko,
+          value_field: title,
+          display_fields: [title],
+          search_fields: [title],
+          multiple: true,
+          required: false,
+        }
+      - { name: thumbnail, label: 대표 그림, widget: image, required: false, public_folder: assets/img }
+      - { name: toc, widget: hidden, default: { sidebar: right, collapse: expanded } }
+      - { name: body, label: 본문, widget: markdown, modes: [rich_text, raw], required: false }
+
+  # ---------------------------------------------------------------------------
+  # 분류 목록
+  #
+  # 글의 "분류" 칸에서 고르는 값들이다. 파일 하나가 분류 하나.
+  # 글 쓰는 화면에서 + 를 눌러 추가하면 여기에 파일이 생긴다.
+  # 사이트에는 안 나간다 (_config.yml 의 exclude 에 _cms 를 넣어 뒀다).
+  # ---------------------------------------------------------------------------
+  - name: categories_en
+    label: 분류 (영문)
+    label_singular: 분류
+    folder: _cms/categories-en
+    create: true
+    extension: yml
+    format: yml
+    identifier_field: title
+    fields:
+      - { name: title, label: 분류 이름, widget: string }
+
+  - name: categories_ko
+    label: 분류 (한국어)
+    label_singular: 분류
+    folder: _cms/categories-ko
+    create: true
+    extension: yml
+    format: yml
+    identifier_field: title
+    # 한글 제목은 ascii 로 바꾸면 남는 글자가 없어 파일 이름을 못 만든다.
+    # 그래서 이 모음만 무작위 짧은 이름을 쓴다. 파일 이름은 아무도 안 본다.
+    slug: "{{uuid_shorter}}"
+    fields:
+      - { name: title, label: 분류 이름, widget: string }

@@ -5,8 +5,8 @@ date: 2026-11-30 05:00:00
 lang: en
 alt_url: /ko/blog/2026/pxr-blind-challenge/
 description: We entered the OpenADMET PXR Blind Challenge with four public co-folding models and no training of our own. The ensemble placed in Tier 1 — statistically indistinguishable from the top entry.
-tags: co-folding structure-prediction
-categories: challenges
+tags: ["co-folding", "structure-prediction"]
+categories: ["challenges"]
 thumbnail: assets/img/post-pxr-oa-engagement.png
 toc:
   sidebar: right

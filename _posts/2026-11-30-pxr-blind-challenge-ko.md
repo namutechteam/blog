@@ -6,8 +6,8 @@ lang: ko
 permalink: /ko/blog/2026/pxr-blind-challenge/
 alt_url: /blog/2026/pxr-blind-challenge/
 description: OpenADMET PXR 블라인드 챌린지에 공개 co-folding 모델 네 개로 참가했습니다. 재학습 없이 Tier 1 — 1위와 통계적으로 구분되지 않는 그룹에 들었습니다.
-tags: co-folding 구조예측
-categories: 챌린지
+tags: ["co-folding", "구조예측"]
+categories: ["챌린지"]
 thumbnail: assets/img/post-pxr-oa-engagement.png
 toc:
   sidebar: right

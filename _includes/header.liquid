@@ -43,11 +43,22 @@
           </li>
 
           <!-- 언어 전환 -->
+          {%- comment -%}
+            alt_url 은 글의 반대 언어판 주소다. 짝이 있는 글에만 적혀 있다.
+            CMS 에는 이 칸을 두지 않는다 — 영문 글만 CMS 로 쓰고,
+            한국어판은 번역해서 올릴 때 양쪽 파일에 손으로 넣는다.
+            짝이 없는 글이면 홈이 아니라 반대 언어 글 목록으로 보낸다.
+            글을 읽던 사람을 회사 소개 페이지로 떨어뜨리지 않기 위해서다.
+          {%- endcomment -%}
           {% if cur_lang == 'ko' %}
-            {% assign alt = page.alt_url | default: '/' %}
+            {% assign alt_fallback = '/' %}
+            {% if page.layout == 'post' %}{% assign alt_fallback = '/blog/' %}{% endif %}
+            {% assign alt = page.alt_url | default: alt_fallback %}
             {% assign alt_label = 'EN' %}
           {% else %}
-            {% assign alt = page.alt_url | default: '/ko/' %}
+            {% assign alt_fallback = '/ko/' %}
+            {% if page.layout == 'post' %}{% assign alt_fallback = '/ko/blog/' %}{% endif %}
+            {% assign alt = page.alt_url | default: alt_fallback %}
             {% assign alt_label = 'KO' %}
           {% endif %}
           <li class="nav-item nav-lang">

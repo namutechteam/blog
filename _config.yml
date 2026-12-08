@@ -218,6 +218,8 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  # 글쓰기 화면이 쓰는 값 목록 — 사이트에는 안 나간다.
+  - _cms/
   - AGENTS.md
   - CLAUDE.md
   - Gemfile

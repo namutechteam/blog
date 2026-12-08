@@ -6,7 +6,7 @@ lang: ko
 permalink: /ko/blog/2026/keap1-nrf2-peptide-design/
 alt_url: /blog/2026/keap1-nrf2-peptide-design/
 description: 서열 530,299개를 구조로 28개까지 좁혀 전부 합성하고 측정했습니다. 하나가 겉보기 IC50 120 nM 으로 작동했습니다. 그런데 똑같은 구조 필터를 통과한 유사체 14개는 전부 활성이 낮았습니다.
-tags: 펩타이드설계 단백질설계
+tags: ["펩타이드설계", "단백질설계"]
 categories: ["펩타이드 설계"]
 thumbnail: assets/img/post-keap1-toc.png
 toc:
