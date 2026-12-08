@@ -722,3 +722,24 @@ figcaption, .caption {
 @media (max-width: 991px) {
   .sf-info { grid-template-columns: 1fr; gap: 1rem; }
 }
+
+// 본문에 마크다운으로 넣은 그림
+//
+// 기존 글은 {% include figure.liquid %} 로 그림을 넣어 Bootstrap 의
+// img-fluid 가 붙는다. 그런데 글쓰기 화면(/admin)은 평범한 마크다운
+// ![](...) 를 쓰므로 아무 class 도 안 붙어, 원본 크기 그대로 나온다.
+// 실제로 3603px 짜리 그림이 글 폭을 뚫고 나왔다.
+.post-content {
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem auto;
+    border-radius: 8px;
+  }
+
+  // 그림만 있는 문단은 가운데로. 마크다운이 ![](...) 를 <p> 로 감싼다.
+  p > img:only-child {
+    margin: 1.75rem auto;
+  }
+}
