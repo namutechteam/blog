@@ -217,6 +217,15 @@ kramdown:
 
 # Includes & excludes
 include: ["_pages"]
+# 글의 날짜를 한국 시간으로 읽는다.
+#
+# 이걸 안 적으면 빌드 서버(GitHub Actions)의 시간대인 UTC 로 읽는다.
+# 글쓰기 화면(/admin)은 브라우저의 시간, 즉 한국 시간을 적어 주므로
+# 오후에 쓴 글이 9시간 뒤 UTC 시각으로 해석되어 "미래 글" 이 되고,
+# Jekyll 이 미래 글을 빼 버려서 사이트에 안 나온다.
+# 실제로 2026-12-08 16:13 에 쓴 글이 안 나와서 찾은 원인이다.
+timezone: Asia/Seoul
+
 exclude:
   # 글쓰기 화면이 쓰는 값 목록 — 사이트에는 안 나간다.
   - _cms/

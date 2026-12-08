@@ -73,7 +73,10 @@ collections:
           name: date,
           label: 날짜,
           widget: datetime,
-          format: "YYYY-MM-DD HH:mm:ss",
+          # 끝의 ZZ 가 시간대(+0900)를 적어 준다. 이게 없으면 YAML 이 이 값을
+          # UTC 로 읽어 버려서, 오후에 쓴 글이 9시간 뒤 미래 글이 되고
+          # Jekyll 이 사이트에서 빼 버린다. 2026-12-08 에 실제로 겪은 일이다.
+          format: "YYYY-MM-DD HH:mm:ss ZZ",
           default: "{{now}}",
           # 필수로 둔다. 선택으로 바꾸면 "지우기" 단추가 붙는데,
           # 이 값이 글 주소라서 비우면 안 된다. 대신 제목 옆 별표가 하나 남는다.
@@ -159,7 +162,10 @@ collections:
           name: date,
           label: 날짜,
           widget: datetime,
-          format: "YYYY-MM-DD HH:mm:ss",
+          # 끝의 ZZ 가 시간대(+0900)를 적어 준다. 이게 없으면 YAML 이 이 값을
+          # UTC 로 읽어 버려서, 오후에 쓴 글이 9시간 뒤 미래 글이 되고
+          # Jekyll 이 사이트에서 빼 버린다. 2026-12-08 에 실제로 겪은 일이다.
+          format: "YYYY-MM-DD HH:mm:ss ZZ",
           default: "{{now}}",
           # 필수로 둔다. 선택으로 바꾸면 "지우기" 단추가 붙는데,
           # 이 값이 글 주소라서 비우면 안 된다. 대신 제목 옆 별표가 하나 남는다.
