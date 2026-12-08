@@ -30,6 +30,27 @@ media_folder: /assets/img
 # 그 칸만 아래에서 따로 지정한다 — 안 그러면 /blog/blog/... 가 된다.
 public_folder: /blog/assets/img
 
+# 올라오는 그림을 손봐서 저장한다.
+#
+# 파일 이름: 맥에서 스크린샷을 찍으면 "스크린샷 2026-11-02 오전 10.39.28.png"
+# 같은 이름이 붙는다. 그대로 두면 주소가
+# %EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-11-02%20... 가 되어
+# 메신저에 붙여넣을 때 깨진다. 날짜와 짧은 무작위 글자로 바꾼다.
+# 한글 이름을 ascii 로 깎으면 하이픈만 줄줄이 남으므로 이름을 새로 짓는다.
+#
+# 크기: 올라온 그림이 3603px 짜리였다. 글 폭이 700px 남짓이라 쓸데없이
+# 크고 느리다. 긴 변 2048px 로 줄이고 webp 로 바꿔 용량을 줄인다.
+media_libraries:
+  all:
+    slugify_filename: true
+    filename_template: "{{year}}{{month}}{{day}}-{{uuid_short}}"
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+
 slug:
   # 한글이 파일 이름에 들어가면 Jekyll 빌드가 깨질 수 있다.
   encoding: ascii
@@ -116,7 +137,8 @@ collections:
       - {
           name: thumbnail,
           label: 대표 그림,
-          public_folder: assets/img,
+          media_folder: /assets/img,
+          public_folder: /assets/img,
           widget: image,
           required: false,
           hint: 카드 목록에 쓰입니다. 저작권 표기가 필요한 그림이면 글 안에 출처를 적으세요.,
@@ -191,7 +213,7 @@ collections:
           multiple: true,
           required: false,
         }
-      - { name: thumbnail, label: 대표 그림, widget: image, required: false, public_folder: assets/img }
+      - { name: thumbnail, label: 대표 그림, widget: image, required: false, media_folder: /assets/img, public_folder: /assets/img }
       - { name: toc, widget: hidden, default: { sidebar: right, collapse: expanded } }
       - { name: body, label: 본문, widget: markdown, modes: [rich_text, raw], required: false }
 
