@@ -1,0 +1,68 @@
+# 안 쓰는 그림을 치운다.
+#
+# 글쓰기 화면에서 글을 지워도 그림은 저장소에 남는다. 글 파일에는 그림
+# 자체가 아니라 그림의 주소만 적혀 있어서, 글을 지우는 것은 주소가 적힌
+# 쪽지를 버리는 일이기 때문이다.
+#
+# 글이 지워질 때마다 돌면서, 아무 글도 가리키지 않는 그림을 지운다.
+# 판정은 tools/find_unused_images.py 가 한다 — 파일 이름이 저장소
+# 어딘가에 글자로 한 번이라도 나오면 "쓰는 중"으로 본다.
+name: Clean up unused images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_posts/**"
+      - "assets/img/**"
+  # 손으로도 돌릴 수 있게 둔다.
+  workflow_dispatch:
+
+# 같은 때에 두 번 돌면 서로의 커밋을 밀어낸다.
+concurrency:
+  group: cleanup-images
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    # 이 작업이 만든 커밋을 보고 또 도는 것을 막는다.
+    if: "!contains(github.event.head_commit.message, '[cleanup]')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 안 쓰는 그림 찾기
+        id: find
+        run: |
+          python3 tools/find_unused_images.py > /tmp/unused.txt
+          count=$(wc -l < /tmp/unused.txt)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -gt 0 ]; then
+            echo "안 쓰는 그림 $count 개:"
+            cat /tmp/unused.txt
+          else
+            echo "안 쓰는 그림 없음"
+          fi
+
+      # 한 번에 너무 많이 지워지면 멈춘다. 검사가 잘못됐다는 뜻일 수 있다.
+      # 그때는 손으로 확인하고 workflow_dispatch 로 다시 돌린다.
+      - name: 너무 많으면 멈추기
+        if: steps.find.outputs.count > 10
+        run: |
+          echo "::error::안 쓰는 그림이 ${{ steps.find.outputs.count }} 개다. 너무 많아 멈춘다."
+          echo "검사가 잘못됐을 수 있으니 사람이 확인할 것."
+          exit 1
+
+      - name: 지우고 올리기
+        if: steps.find.outputs.count > 0
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r f; do
+            [ -n "$f" ] && git rm --quiet -- "$f"
+          done < /tmp/unused.txt
+          git commit -q -m "chore: 안 쓰는 그림 ${{ steps.find.outputs.count }}개를 지운다 [cleanup]" \
+                        -m "$(cat /tmp/unused.txt)"
+          git push
