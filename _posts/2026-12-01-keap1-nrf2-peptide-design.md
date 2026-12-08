@@ -6,7 +6,7 @@ lang: en
 alt_url: /ko/blog/2026/keap1-nrf2-peptide-design/
 description: 530,299 sequences narrowed to 28 by structure, all 28 synthesised and measured. One worked, at an apparent IC50 of 120 nM. Then 14 analogues that passed the identical structural filters all came back inactive.
 tags: peptide-design protein-design
-categories: design
+categories: ["peptide design"]
 thumbnail: assets/img/post-keap1-toc.png
 toc:
   sidebar: right

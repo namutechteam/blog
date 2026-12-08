@@ -134,7 +134,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Research Blog
-blog_description: Notes on AI-driven drug discovery from the NamuICT research team
+blog_description: What we built, and what we found
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 

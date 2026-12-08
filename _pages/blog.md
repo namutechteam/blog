@@ -15,6 +15,8 @@ alt_url: /ko/blog/
     <h2>{{ site.blog_description }}</h2>
   </div>
 
+  {% include category_bar.liquid lang='en' %}
+
   {% include latest_posts.liquid lang='en' limit=100 %}
 
 </div>

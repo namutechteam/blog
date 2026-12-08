@@ -247,8 +247,10 @@ body { min-height: 100vh; }
   display: grid;
   grid-template-columns: minmax(0, 620px) 1fr;
   gap: 2.5rem;
-  align-items: stretch;
-  min-height: 32rem;
+  align-items: center;
+  // 블로그다. 들머리가 첫 화면을 다 먹으면 글 목록이 아래로 밀린다.
+  // 높이를 내용에 맡기고 띠로만 남긴다. (전: min-height 32rem)
+  min-height: 0;
   overflow: hidden;
   border-bottom: 1px solid var(--global-divider-color);
 
@@ -259,24 +261,23 @@ body { min-height: 100vh; }
 
 .hero-copy {
   align-self: center;
-  padding: 3.2rem 0;
+  padding: 1.9rem 0;
 }
 
 .hero-logo {
-  height: 74px;
-  width: auto;
-  margin-bottom: 1.45rem;
+  // 같은 로고가 상단 바에 이미 있다. 들머리에서 또 보일 이유가 없다.
+  display: none;
 }
 // 글 칸이 620px 고정이므로 글자 크기를 화면 폭에 비례시키면 안 된다.
 // (그러면 넓은 화면에서 글자만 커져 줄이 넘어간다)
 .hero-tagline {
   font-family: var(--font-sans);
-  font-size: clamp(1.7rem, 3.4vw, 2.2rem);   // h1 급 — 스케일 밖의 반응형 값
+  font-size: clamp(1.7rem, 3.2vw, 2.15rem);  // 띠 안에서도 들머리 문구다 — h1 급을 유지한다
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.02em;
   color: var(--namu-navy);
-  margin: 0 0 1.15rem;
+  margin: 0 0 0.6rem;
   max-width: none;
 
   // 문구를 구(句) 단위 inline-block 으로 묶어 전치사가 줄 끝에 남지 않게 한다
@@ -284,9 +285,9 @@ body { min-height: 100vh; }
 }
 .hero-desc {
   max-width: 47ch;
-  font-size: var(--fs-base);
+  font-size: 1.15rem;   // 본문(1.05rem)보다 한 단계 위 — 들머리 설명이라 눈에 들어와야 한다
   line-height: 1.68;   // 들머리 글이라 본문(1.75)보다 조금 좁힌다
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   text-wrap: pretty;
   hyphens: manual;
 
@@ -327,14 +328,15 @@ body { min-height: 100vh; }
 .hero-art {
   display: grid;
   align-items: center;
-  // 가운데에 두면 화면이 넓어질수록 글에서 멀어진다. 칸 왼쪽에 붙인다.
-  justify-items: start;
+  justify-items: center;
 
   // 원본(756px)보다 크게 늘리지 않는다. 늘리면 화질이 깨진다.
   > img {
-    max-width: 756px;
+    max-width: 320px;   // 띠 높이에 맞춘다. 원본은 756px
     width: 100%;
-    justify-self: end;      // 가운데 칸 안에서는 오른쪽 끝에 맞춘다
+    // 756px 일 때는 end 로 칸을 꽉 채웠다. 320px 로 줄인 뒤로는 오른쪽 끝에
+    // 혼자 밀려나 글과 436px 떨어졌다. 칸 가운데에 둬 양쪽 여백을 맞춘다.
+    justify-self: center;
     height: auto;
     max-height: 100%;
     object-fit: contain;
@@ -350,8 +352,7 @@ body { min-height: 100vh; }
     grid-template-columns: 1fr;
     min-height: 0;
   }
-  .hero-logo { height: 58px; margin-bottom: 1.2rem; }
-  .hero-art > img { max-width: 420px; }
+  .hero-art > img { max-width: 240px; }
 }
 
 @media (max-width: 767px) {
@@ -373,23 +374,19 @@ body { min-height: 100vh; }
 
 .post-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  // 칸 수를 못 박는다. auto-fit 은 글 개수에 따라 2칸·3칸이 오락가락해서
+  // 같은 목록인데 폭이 달라 보인다. 넓은 화면 3칸 / 중간 2칸 / 좁으면 1칸.
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.75rem;
   margin-top: 1.5rem;
 }
 
 // 글이 하나뿐일 때는 가로형 (그림 왼쪽 / 글 오른쪽)
-.post-cards:has(.post-card:only-child) {
-  .post-card-link {
-    display: grid;
-    grid-template-columns: 44% 1fr;
-    align-items: center;
-  }
-  .post-card-cover { aspect-ratio: 16 / 9; height: auto; }
-  .post-card-body { padding: 1.6rem 1.75rem; }
-}
-
 .post-card {
+  // 분류로 걸러 카드가 한 장만 남으면 그 한 장이 가로(최대 1416px)를 다 먹고,
+  // 표지가 16:9 라 높이가 800px 가까이 된다. 두 장 나란히 설 때 폭으로 묶는다.
+  // 칸(grid track) 최대값을 박으면 브라우저가 한 줄에 한 칸만 넣어 세로로 쌓인다.
+  position: relative;   // post-card-link 의 ::after 가 이 상자를 덮는다
   border: 1px solid var(--global-divider-color);
   border-radius: 12px;
   overflow: hidden;
@@ -405,35 +402,54 @@ body { min-height: 100vh; }
 
 .post-card-link {
   text-decoration: none;
-  display: block;
   color: inherit;
+
+  // 제목만 감싼 링크를 카드 전체로 늘린다. 그래야 카드 아무 데나 눌러도 글로 가고,
+  // 분류 꼬리표는 그 바깥(z-index 위)에서 따로 눌린다 — 링크 안에 링크는 못 넣는다.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
 
   &:hover { text-decoration: none; }
 }
 
 .post-card-cover {
-  aspect-ratio: 16 / 9;
+  // 16/9 비율로 두면 카드 폭에 따라 높이가 같이 커진다. 거르기로 한 장만 남았을 때
+  // 높이가 800px 까지 갔던 원인이다. 높이를 못 박고 남는 부분은 잘라낸다.
+  height: 200px;
   overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 1rem;
   background: rgba(0, 174, 239, 0.06);
 
   img { width: 100%; height: 100%; object-fit: cover; display: block; }
 }
 
-.post-card-body { padding: 1.1rem 1.25rem 1.35rem; }
+.post-card-body { padding: 1.25rem 1.25rem 1.4rem; }
 
 .post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
   font-size: var(--fs-xs);
   color: var(--text-muted);
-  margin-bottom: 0.4rem;
-  text-transform: uppercase;
+  margin-bottom: 0.5rem;
   letter-spacing: 0.03em;
+
+  > span { text-transform: uppercase; }
+
+  // 늘어난 링크(::after) 위로 올려 꼬리표가 따로 눌리게 한다.
+  .cat-chip { position: relative; z-index: 1; }
 }
 
 .post-card-title {
   font-family: var(--font-sans);
   font-size: var(--fs-lg);
   font-weight: 800;
-  margin: 0 0 0.5rem;
+  margin: 0 0 1rem;
   line-height: 1.35;
   color: var(--namu-navy);
 }
@@ -446,12 +462,50 @@ body { min-height: 100vh; }
 
 .post-card-more { font-size: var(--fs-sm); font-weight: 600; color: var(--link-body); }
 
-@media (max-width: 768px) {
-  .post-cards { grid-template-columns: 1fr; gap: 1.25rem; }
-  .post-cards:has(.post-card:only-child) {
-    .post-card-link { grid-template-columns: 1fr; }
-    .post-card-cover { aspect-ratio: 16 / 9; }
+// 분류 — 목록 위 거름 줄과 카드 꼬리표가 같은 모양을 쓴다.
+.cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+
+  .cat-chip { font-size: var(--fs-sm); padding: 0.4rem 0.95rem; }
+}
+
+.cat-chip {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: transparent;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    color: var(--namu-navy);
+    border-color: var(--namu-sky);
+    background: rgba(0, 174, 239, 0.08);
+    text-decoration: none;
   }
+
+  &.is-active {
+    color: #fff;
+    background: var(--namu-navy);
+    border-color: var(--namu-navy);
+  }
+}
+
+
+
+@media (max-width: 1199px) {
+  .post-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .post-cards { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 
 // -----------------------------------------------------------------------------
@@ -463,9 +517,10 @@ body { min-height: 100vh; }
   @include band($top: true);
   background: var(--band-tint);
   text-align: left;
-  padding-top: 3.2rem;
-  padding-bottom: 2.6rem;
-  margin-bottom: 2.4rem;
+  // 블로그 목록이다. 띠가 첫 화면을 차지하면 글이 아래로 밀린다.
+  padding-top: 2rem;
+  padding-bottom: 1.7rem;
+  margin-bottom: 1.8rem;
   border-bottom: 1px solid var(--global-divider-color);
 
   h1 {
@@ -473,7 +528,7 @@ body { min-height: 100vh; }
     // 테마는 이 제목만 강조색(하늘색)으로 칠한다. 사이트의 다른 제목은 전부
     // 남색이라 혼자 튀고, 띠를 옅은 청회색으로 깐 뒤로는 파랑 위 파랑이 됐다.
     color: var(--namu-navy);
-    font-size: clamp(2rem, 3.3vw, 2.95rem);
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
     font-weight: 800;
     line-height: 1.18;
     letter-spacing: -0.02em;
@@ -636,8 +691,11 @@ figcaption, .caption {
 
 .sf-info {
   display: grid;
-  grid-template-columns: 1.5fr 1.6fr 1fr;
-  gap: 1.5rem;
+  // 이메일 칸을 뺀 뒤로 주소가 비율 폭에 눌려 두 줄로 접혔다.
+  // 두 칸 모두 내용 폭에 맡기고 왼쪽으로 붙인다.
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  justify-content: start;
+  gap: 1.5rem 4rem;
   padding-bottom: 1.6rem;
 
   span {
@@ -660,7 +718,6 @@ figcaption, .caption {
 }
 
 .sf-copy { font-size: var(--fs-xs); color: #74839a; letter-spacing: 0.01em; }
-.sf-links { display: flex; flex-wrap: wrap; gap: 1.3rem; font-size: var(--fs-sm); }
 
 @media (max-width: 991px) {
   .sf-info { grid-template-columns: 1fr; gap: 1rem; }

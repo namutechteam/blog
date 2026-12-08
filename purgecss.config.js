@@ -34,6 +34,9 @@ module.exports = {
     /^notfound/,
     /^namu-/,
     /^header-bar/,
+    /^cat-(bar|chip)$/,
+    // JS 가 누른 알약에 붙인다. 정적 HTML 에는 '전체' 알약에만 있다.
+    "is-active",
     "only-light",
     "only-dark",
   ],

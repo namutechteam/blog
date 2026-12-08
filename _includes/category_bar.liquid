@@ -1,0 +1,70 @@
+{%- comment -%}
+  글 목록 위 분류 줄. 같은 언어의 글에서 분류를 모아 만든다.
+  테마가 만드는 /blog/category/... 보관 페이지로 보내지 않고 이 페이지에서 거른다.
+  그 페이지는 한국어 분류라도 상단 바가 영문으로 나오고 카드 디자인도 다르기 때문이다.
+  주소창 해시(#설계)로 상태를 남기므로 링크를 공유하거나 뒤로 가기를 눌러도 유지된다.
+{%- endcomment -%}
+{%- assign want_lang = include.lang | default: page.lang | default: 'en' -%}
+{%- assign lang_posts = site.posts | where_exp: "p", "p.lang == nil or p.lang == want_lang" -%}
+{%- assign cats = "" | split: "" -%}
+{%- for p in lang_posts -%}
+  {%- assign cats = cats | concat: p.categories -%}
+{%- endfor -%}
+{%- assign cats = cats | uniq | sort -%}
+
+{%- if cats.size > 1 -%}
+<nav class="cat-bar" data-cat-bar aria-label="{% if want_lang == 'ko' %}분류{% else %}Categories{% endif %}">
+  <a class="cat-chip is-active" href="#" data-cat="">{% if want_lang == 'ko' %}전체{% else %}All{% endif %}</a>
+  {%- for c in cats %}
+  <a class="cat-chip" href="#{{ c }}" data-cat="{{ c }}">{{ c }}</a>
+  {%- endfor %}
+</nav>
+
+<script>
+  (function () {
+    var bar = document.querySelector("[data-cat-bar]");
+    if (!bar) return;
+
+    function apply() {
+      var want = "";
+      try {
+        want = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      } catch (e) {
+        want = "";
+      }
+
+      var chips = bar.querySelectorAll(".cat-chip");
+      var known = false;
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].getAttribute("data-cat") === want) known = true;
+      }
+      // 이 페이지에 없는 분류면 전체로 되돌린다.
+      if (!known) want = "";
+
+      for (var j = 0; j < chips.length; j++) {
+        var on = chips[j].getAttribute("data-cat") === want;
+        chips[j].classList.toggle("is-active", on);
+        if (on) {
+          chips[j].setAttribute("aria-current", "true");
+        } else {
+          chips[j].removeAttribute("aria-current");
+        }
+      }
+
+      var cards = document.querySelectorAll(".post-card[data-cats]");
+      for (var k = 0; k < cards.length; k++) {
+        var list = (cards[k].getAttribute("data-cats") || "").split("|");
+        var show = want === "" || list.indexOf(want) !== -1;
+        cards[k].hidden = !show;
+      }
+    }
+
+    window.addEventListener("hashchange", apply);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", apply);
+    } else {
+      apply();
+    }
+  })();
+</script>
+{%- endif -%}

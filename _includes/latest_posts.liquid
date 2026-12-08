@@ -1,27 +1,45 @@
 {%- assign want_lang = include.lang | default: page.lang | default: 'en' -%}
 {%- assign limit = include.limit | default: page.latest_posts.limit | default: 3 -%}
 {%- assign posts = site.posts | where_exp: "p", "p.lang == nil or p.lang == want_lang" -%}
+{%- if want_lang == 'ko' -%}
+  {%- assign blog_home = '/ko/blog/' -%}
+{%- else -%}
+  {%- assign blog_home = '/blog/' -%}
+{%- endif -%}
 
 <div class="post-cards">
   {% for post in posts limit: limit %}
+    {%- if post.redirect == blank -%}
+      {%- assign post_url = post.url | relative_url -%}
+    {%- elsif post.redirect contains '://' -%}
+      {%- assign post_url = post.redirect -%}
+    {%- else -%}
+      {%- assign post_url = post.redirect | relative_url -%}
+    {%- endif -%}
 
-    <article class="post-card">
-      <a class="post-card-link" href="{% if post.redirect == blank %}{{ post.url | relative_url }}{% elsif post.redirect contains '://' %}{{ post.redirect }}{% else %}{{ post.redirect | relative_url }}{% endif %}">
+    <article class="post-card" data-cats="{{ post.categories | join: '|' }}">
+      <div class="post-card-body">
+        {%- comment -%}
+          분류는 날짜 옆에 둔다. 카드 아래에 혼자 떼어 놓으면 뭘 뜻하는지 읽히지 않는다.
+          제목만 링크로 감싸고 그 링크를 카드 전체로 늘려(::after) 아무 데나 눌러도
+          글로 가게 한다. 그래야 분류 꼬리표가 링크 안의 링크가 되지 않는다.
+        {%- endcomment -%}
+        <p class="post-card-meta">
+          <span>{% if want_lang == 'ko' %}{{ post.date | date: '%Y년 %-m월 %-d일' }}{% else %}{{ post.date | date: '%B %-d, %Y' }}{% endif %}</span>
+          {%- for c in post.categories %}
+          <a class="cat-chip" href="{{ blog_home | relative_url }}#{{ c }}">{{ c }}</a>
+          {%- endfor %}
+        </p>
+        <h3 class="post-card-title"><a class="post-card-link" href="{{ post_url }}">{{ post.title }}</a></h3>
+        {%- comment -%} 표지는 제목 아래에 둔다 — 제목이 먼저 읽히게. {%- endcomment -%}
         {% if post.thumbnail %}
           <div class="post-card-cover">
             <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title }}" loading="lazy" />
           </div>
         {% endif %}
-        <div class="post-card-body">
-          <p class="post-card-meta">
-            {% if want_lang == 'ko' %}{{ post.date | date: '%Y년 %-m월 %-d일' }}{% else %}{{ post.date | date: '%B %-d, %Y' }}{% endif %}
-            {% if post.categories.size > 0 %}&middot; {{ post.categories | join: ' · ' }}{% endif %}
-          </p>
-          <h3 class="post-card-title">{{ post.title }}</h3>
-          <p class="post-card-desc">{{ post.description }}</p>
-          <span class="post-card-more">{% if want_lang == 'ko' %}읽기{% else %}Read{% endif %} &rarr;</span>
-        </div>
-      </a>
+        <p class="post-card-desc">{{ post.description }}</p>
+        <span class="post-card-more">{% if want_lang == 'ko' %}읽기{% else %}Read{% endif %} &rarr;</span>
+      </div>
     </article>
   {% endfor %}
 </div>
