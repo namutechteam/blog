@@ -15,6 +15,10 @@ on:
     paths:
       - "_posts/**"
       - "assets/img/**"
+      # 청소 규칙 자체를 고쳤을 때도 돌린다. 안 그러면 규칙을 바꿔 놓고
+      # 다음에 글을 지울 때까지 제대로 도는지 확인할 방법이 없다.
+      - "tools/find_unused_images.py"
+      - ".github/workflows/cleanup-images.yml"
   # 손으로도 돌릴 수 있게 둔다.
   workflow_dispatch:
 
