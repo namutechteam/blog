@@ -194,8 +194,9 @@ collections:
     output: true
   projects:
     output: true
+  # al-folio 샘플 강의 페이지였다. 내보내면 sitemap.xml 까지 올라간다.
   teachings:
-    output: true
+    output: false
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -235,6 +236,10 @@ exclude:
   - purgecss.config.js
   - README.md
   - readme_preview/
+  # al-folio 템플릿 잔여물 — 이 블로그에서 쓰지 않는다. 게시되면 안 된다.
+  - test/
+  # 브랜드 그림 생성 스크립트 — 재현용으로 남겨 두지만 웹에 올리지 않는다.
+  - tools/
   - gems/
   - migrations/
   - vendor
@@ -676,25 +681,3 @@ third_party_libraries:
       js: "https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js"
       js_map: "https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js.map"
     version: "5.16.3"
-
-# -----------------------------------------------------------------------------
-# Get external JSON data
-# -----------------------------------------------------------------------------
-
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
-
-jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references
