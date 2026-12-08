@@ -33,8 +33,24 @@
         <h3 class="post-card-title"><a class="post-card-link" href="{{ post_url }}">{{ post.title }}</a></h3>
         {%- comment -%} 표지는 제목 아래에 둔다 — 제목이 먼저 읽히게. {%- endcomment -%}
         {% if post.thumbnail %}
+          {%- comment -%}
+            thumbnail 에 baseurl(/blog)이 이미 붙어 오는 경우가 있다.
+            글쓰기 화면(/admin)은 본문 그림이 깨지지 않게 /blog 를 붙여 저장하는데,
+            대표 그림도 같은 규칙을 타기 때문이다. 그대로 relative_url 을 걸면
+            /blog/blog/... 가 되어 그림이 안 나온다.
+            앞머리가 baseurl 과 똑같을 때만 떼어 낸다. remove_first 를 쓰면
+            assets/img/blog-xxx.png 같은 이름까지 잘라 먹는다.
+          {%- endcomment -%}
+          {%- assign bl = site.baseurl | size -%}
+          {%- assign thumb = post.thumbnail -%}
+          {%- if bl > 0 -%}
+            {%- assign head = thumb | slice: 0, bl -%}
+            {%- if head == site.baseurl -%}
+              {%- assign thumb = thumb | slice: bl, 500 -%}
+            {%- endif -%}
+          {%- endif -%}
           <div class="post-card-cover">
-            <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title }}" loading="lazy" />
+            <img src="{{ thumb | relative_url }}" alt="{{ post.title }}" loading="lazy" />
           </div>
         {% endif %}
         <p class="post-card-desc">{{ post.description }}</p>
