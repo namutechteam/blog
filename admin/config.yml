@@ -24,11 +24,9 @@ backend:
 # 기존 글의 thumbnail 이 `assets/img/...` (앞 슬래시 없음) 형식이라 그대로 맞춘다.
 media_folder: /assets/img
 # 본문 마크다운의 ![](...) 는 Jekyll 이 주소를 고쳐 주지 않는다.
-# 사이트가 /blog 아래에 있으므로 여기에 /blog 를 직접 넣어야 그림이 보인다.
-# 나중에 전용 도메인을 사서 baseurl 을 비우면 이 값도 /assets/img 로 바꿔야 한다.
-# 대표 그림(thumbnail)은 템플릿이 relative_url 로 /blog 를 붙이므로
-# 그 칸만 아래에서 따로 지정한다 — 안 그러면 /blog/blog/... 가 된다.
-public_folder: /blog/assets/img
+# 전용 도메인(namuresearch.com)을 쓰면서 baseurl 을 비웠으므로,
+# 사이트 뿌리부터의 경로를 그대로 적는다.
+public_folder: /assets/img
 
 # 올라오는 그림을 손봐서 저장한다.
 #
