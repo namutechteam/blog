@@ -245,12 +245,13 @@ body { min-height: 100vh; }
 // 비율로 나누면 화면이 넓어질수록 글과 그림 사이에 빈 틈이 쌓인다.
 .hero {
   display: grid;
-  // 그림 칸을 1fr 로 두면 넓은 화면에서 820px 까지 벌어져, 그림이 오른쪽
-  // 끝에 혼자 붙고 글과 400px 넘게 떨어졌다. auto 로 바꿨더니 이번엔 칸이
-  // 아예 뭉개져 그림이 사라졌다 — 크기가 정해지지 않은 칸에 width:100% 를
-  // 쓰면 서로를 참조해 0 이 된다. 두 칸 다 폭을 못박고 덩어리째 가운데 둔다.
-  grid-template-columns: minmax(0, 620px) minmax(0, 480px);
-  justify-content: center;
+  // 그림 칸을 auto 로 두면 칸이 뭉개져 그림이 사라진다 — 크기가 정해지지
+  // 않은 칸에 width:100% 를 쓰면 서로를 참조해 0 이 되기 때문이다.
+  //
+  // justify-content:center 도 쓰면 안 된다. 들머리 덩어리가 가운데로 모이면서
+  // 글이 오른쪽으로 185px 밀려, 아래 'Latest posts' 와 왼쪽 선이 어긋난다.
+  // 글 칸은 왼쪽 끝에서 시작해야 본문과 같은 선에 놓인다.
+  grid-template-columns: minmax(0, 620px) 1fr;
   gap: 4rem;
   align-items: center;
   // 블로그다. 들머리가 첫 화면을 다 먹으면 글 목록이 아래로 밀린다.
@@ -258,9 +259,8 @@ body { min-height: 100vh; }
   // 756x810 이라 280px 짜리 초록 덩어리로 쪼그라들어 혼자 떠 보인다.
   // 그림 크기를 정하는 건 max-width 가 아니라 이 높이다 (max-height:100% + contain).
   // 그림을 가로로 긴 모양(756x460)으로 새로 잘랐으므로 띠가 낮아도
-  // 단백질이 크게 보인다. 글이 두 줄뿐이라 288px 는 글 아래가 150px 비었다.
-  // 14rem = 224px → 그림 400px 폭(높이 243px)과 맞는다.
-  min-height: 14rem;
+  // 단백질이 크게 보인다. 18rem = 288px → 그림 480px 폭(높이 292px).
+  min-height: 18rem;
   overflow: hidden;
   border-bottom: 1px solid var(--global-divider-color);
 
@@ -271,7 +271,7 @@ body { min-height: 100vh; }
 
 .hero-copy {
   align-self: center;
-  padding: 1.2rem 0;
+  padding: 1.9rem 0;
 }
 
 .hero-logo {
@@ -348,8 +348,8 @@ body { min-height: 100vh; }
 
   // 원본(756px)보다 크게 늘리지 않는다. 늘리면 화질이 깨진다.
   > img {
-    // 띠 높이로 묶지 않고 폭으로 직접 정한다. 400px → 높이 243px.
-    max-width: 400px;
+    // 띠 높이로 묶지 않고 폭으로 직접 정한다. 480px → 높이 292px.
+    max-width: 480px;
     width: 100%;
     // 320px 로 작을 때는 end 로 두면 글과 436px 떨어져 혼자 밀려나 보였다.
     // 390px 로 키운 뒤로는 칸을 충분히 채우므로 다시 오른쪽 끝에 맞춘다.
@@ -384,9 +384,8 @@ body { min-height: 100vh; }
 // 아래선에 그대로 붙어 있었다 — 위 0px / 아래 32px 로 한쪽으로 쏠려 있었다.
 // 제목은 위쪽 구역과 떨어지고 자기 내용(카드)에는 가까워야 한다.
 .post > article > h2 {
-  // 3.5rem → 2rem 으로는 티가 안 났다. 띠 아래선과 글 목록이 한 덩어리로
-  // 읽히려면 이 정도여야 한다.
-  margin-top: 1rem;
+  // 3.5rem 은 띠와 글 목록이 끊겨 보일 만큼 떨어졌다.
+  margin-top: 2rem;
   margin-bottom: 0;
 }
 
