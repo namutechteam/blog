@@ -12,7 +12,7 @@ alt_url: /blog/
 
   <div class="header-bar">
     <h1>연구 블로그</h1>
-    <h2>우리가 만든 것과 알아낸 것</h2>
+    <h2>나무아이씨티의 AI 신약 이야기를 전합니다</h2>
   </div>
 
   {% include category_bar.liquid lang='ko' %}

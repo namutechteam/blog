@@ -134,7 +134,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Research Blog
-blog_description: What we built, and what we found
+blog_description: Building AI for drug discovery. Sharing what we find.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
