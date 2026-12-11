@@ -258,9 +258,9 @@ body { min-height: 100vh; }
   // 756x810 이라 280px 짜리 초록 덩어리로 쪼그라들어 혼자 떠 보인다.
   // 그림 크기를 정하는 건 max-width 가 아니라 이 높이다 (max-height:100% + contain).
   // 그림을 가로로 긴 모양(756x460)으로 새로 잘랐으므로 띠가 낮아도
-  // 단백질이 크게 보인다. 18rem = 288px → 그림 약 473px 폭.
-  // (원본 756x810 이었을 때는 같은 288px 띠에서 268px 밖에 안 나왔다)
-  min-height: 18rem;
+  // 단백질이 크게 보인다. 글이 두 줄뿐이라 288px 는 글 아래가 150px 비었다.
+  // 14rem = 224px → 그림 400px 폭(높이 243px)과 맞는다.
+  min-height: 14rem;
   overflow: hidden;
   border-bottom: 1px solid var(--global-divider-color);
 
@@ -271,7 +271,7 @@ body { min-height: 100vh; }
 
 .hero-copy {
   align-self: center;
-  padding: 1.9rem 0;
+  padding: 1.2rem 0;
 }
 
 .hero-logo {
@@ -348,9 +348,8 @@ body { min-height: 100vh; }
 
   // 원본(756px)보다 크게 늘리지 않는다. 늘리면 화질이 깨진다.
   > img {
-    // 그림을 가로로 긴 모양(756x460)으로 새로 잘랐으므로, 띠 높이로
-    // 묶지 않고 폭으로 직접 정한다. 480px → 높이 292px 로 띠(288px)와 맞는다.
-    max-width: 480px;
+    // 띠 높이로 묶지 않고 폭으로 직접 정한다. 400px → 높이 243px.
+    max-width: 400px;
     width: 100%;
     // 320px 로 작을 때는 end 로 두면 글과 436px 떨어져 혼자 밀려나 보였다.
     // 390px 로 키운 뒤로는 칸을 충분히 채우므로 다시 오른쪽 끝에 맞춘다.
@@ -385,8 +384,9 @@ body { min-height: 100vh; }
 // 아래선에 그대로 붙어 있었다 — 위 0px / 아래 32px 로 한쪽으로 쏠려 있었다.
 // 제목은 위쪽 구역과 떨어지고 자기 내용(카드)에는 가까워야 한다.
 .post > article > h2 {
-  // 3.5rem 은 넓은 화면에서 띠와 글 목록이 끊겨 보일 만큼 떨어졌다.
-  margin-top: 2rem;
+  // 3.5rem → 2rem 으로는 티가 안 났다. 띠 아래선과 글 목록이 한 덩어리로
+  // 읽히려면 이 정도여야 한다.
+  margin-top: 1rem;
   margin-bottom: 0;
 }
 
