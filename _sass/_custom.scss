@@ -298,13 +298,16 @@ body { min-height: 100vh; }
 }
 .hero-desc {
   max-width: 47ch;
-  font-size: 1.15rem;   // 본문(1.05rem)보다 한 단계 위 — 들머리 설명이라 눈에 들어와야 한다
+  // 들머리는 '회사명(크게) + 글귀(작게)' 두 줄이다. 이 칸이 글귀 자리이므로
+  // 본문이 아니라 부제로 읽히게 한 단계 더 키우고 색을 죽인다.
+  font-size: 1.3rem;
+  color: var(--text-muted);
   line-height: 1.68;   // 들머리 글이라 본문(1.75)보다 조금 좁힌다
   margin-bottom: 0;
   text-wrap: pretty;
   hyphens: manual;
 
-  p { margin: 0; color: var(--global-text-color); }
+  p { margin: 0; color: inherit; }
   p + p { margin-top: 0.55rem; }
   strong { color: var(--namu-navy); }
 }

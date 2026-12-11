@@ -10,8 +10,7 @@ nav_order: 0
 hero: true
 hero_art: protein-hero-wide.png
 tagline: >-
-  <span>나무아이씨티의 AI 신약</span>
-  <span>이야기를 전합니다</span>
+  <span>나무아이씨티 연구소</span>
 selected_papers: false
 social: false
 
@@ -22,3 +21,5 @@ latest_posts:
   enabled: true
   limit: 3
 ---
+
+AI 신약 이야기를 전합니다
