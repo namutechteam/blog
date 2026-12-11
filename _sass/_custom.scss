@@ -245,10 +245,11 @@ body { min-height: 100vh; }
 // 비율로 나누면 화면이 넓어질수록 글과 그림 사이에 빈 틈이 쌓인다.
 .hero {
   display: grid;
-  // 그림 칸을 1fr 로 두면 넓은 화면에서 칸이 820px 까지 벌어져, 그림이
-  // 오른쪽 끝에 혼자 붙고 글과 400px 넘게 떨어진다. auto 로 두어 칸이
-  // 그림 폭에 맞게 줄고, 남는 자리는 양옆으로 나눠 덩어리째 가운데에 둔다.
-  grid-template-columns: minmax(0, 620px) auto;
+  // 그림 칸을 1fr 로 두면 넓은 화면에서 820px 까지 벌어져, 그림이 오른쪽
+  // 끝에 혼자 붙고 글과 400px 넘게 떨어졌다. auto 로 바꿨더니 이번엔 칸이
+  // 아예 뭉개져 그림이 사라졌다 — 크기가 정해지지 않은 칸에 width:100% 를
+  // 쓰면 서로를 참조해 0 이 된다. 두 칸 다 폭을 못박고 덩어리째 가운데 둔다.
+  grid-template-columns: minmax(0, 620px) minmax(0, 480px);
   justify-content: center;
   gap: 4rem;
   align-items: center;
@@ -344,16 +345,15 @@ body { min-height: 100vh; }
 
   // 원본(756px)보다 크게 늘리지 않는다. 늘리면 화질이 깨진다.
   > img {
-    // 실제 크기는 띠 높이가 정한다 — max-height:100% + contain.
-    // 이 값은 상한일 뿐이다. 원본 756px 보다 키우면 화질이 깨진다.
-    max-width: 600px;
+    // 그림을 가로로 긴 모양(756x460)으로 새로 잘랐으므로, 띠 높이로
+    // 묶지 않고 폭으로 직접 정한다. 480px → 높이 292px 로 띠(288px)와 맞는다.
+    max-width: 480px;
     width: 100%;
     // 320px 로 작을 때는 end 로 두면 글과 436px 떨어져 혼자 밀려나 보였다.
     // 390px 로 키운 뒤로는 칸을 충분히 채우므로 다시 오른쪽 끝에 맞춘다.
     justify-self: end;
     height: auto;
-    max-height: 100%;
-    object-fit: contain;
+    max-height: none;
     margin: 0;
     display: block;
   }
