@@ -249,8 +249,11 @@ body { min-height: 100vh; }
   gap: 2.5rem;
   align-items: center;
   // 블로그다. 들머리가 첫 화면을 다 먹으면 글 목록이 아래로 밀린다.
-  // 높이를 내용에 맡기고 띠로만 남긴다. (전: min-height 32rem)
-  min-height: 0;
+  // 그렇다고 0 으로 두면 띠가 300px 까지 낮아지고, 그림은 세로가 더 긴
+  // 756x810 이라 280px 짜리 초록 덩어리로 쪼그라들어 혼자 떠 보인다.
+  // 그림 크기를 정하는 건 max-width 가 아니라 이 높이다 (max-height:100% + contain).
+  // 26rem = 416px → 그림 약 390px. 예전 32rem(그림 478px)과 0 사이의 절충.
+  min-height: 26rem;
   overflow: hidden;
   border-bottom: 1px solid var(--global-divider-color);
 
@@ -265,8 +268,12 @@ body { min-height: 100vh; }
 }
 
 .hero-logo {
-  // 같은 로고가 상단 바에 이미 있다. 들머리에서 또 보일 이유가 없다.
-  display: none;
+  // 상단 바에도 같은 로고가 있지만, 들머리에서 회사 이름을 먼저 보여 주고
+  // 그 밑에 글귀가 오는 구성이라 여기서도 띄운다. (223x54 SVG)
+  display: block;
+  height: 54px;
+  width: auto;
+  margin-bottom: 1.1rem;
 }
 // 글 칸이 620px 고정이므로 글자 크기를 화면 폭에 비례시키면 안 된다.
 // (그러면 넓은 화면에서 글자만 커져 줄이 넘어간다)
@@ -332,11 +339,13 @@ body { min-height: 100vh; }
 
   // 원본(756px)보다 크게 늘리지 않는다. 늘리면 화질이 깨진다.
   > img {
-    max-width: 320px;   // 띠 높이에 맞춘다. 원본은 756px
+    // 실제 크기는 띠 높이(26rem)가 정한다 — max-height:100% + contain.
+    // 이 값은 상한일 뿐이다. 원본 756px 보다 키우면 화질이 깨진다.
+    max-width: 480px;
     width: 100%;
-    // 756px 일 때는 end 로 칸을 꽉 채웠다. 320px 로 줄인 뒤로는 오른쪽 끝에
-    // 혼자 밀려나 글과 436px 떨어졌다. 칸 가운데에 둬 양쪽 여백을 맞춘다.
-    justify-self: center;
+    // 320px 로 작을 때는 end 로 두면 글과 436px 떨어져 혼자 밀려나 보였다.
+    // 390px 로 키운 뒤로는 칸을 충분히 채우므로 다시 오른쪽 끝에 맞춘다.
+    justify-self: end;
     height: auto;
     max-height: 100%;
     object-fit: contain;

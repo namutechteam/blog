@@ -23,6 +23,4 @@ latest_posts:
   limit: 3
 ---
 
-We are NamuICT's AI drug discovery team.
-
 What we built, and what we found.

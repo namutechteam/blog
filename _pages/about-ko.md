@@ -23,6 +23,4 @@ latest_posts:
   limit: 3
 ---
 
-나무ICT의 AI 신약개발팀입니다.
-
 우리가 만든 것과 알아낸 것.
