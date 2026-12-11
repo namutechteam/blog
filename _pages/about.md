@@ -22,5 +22,3 @@ latest_posts:
   enabled: true
   limit: 3
 ---
-
-What we built, and what we found.

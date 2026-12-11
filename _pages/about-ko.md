@@ -22,5 +22,3 @@ latest_posts:
   enabled: true
   limit: 3
 ---
-
-우리가 만든 것과 알아낸 것.
