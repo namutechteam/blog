@@ -385,7 +385,8 @@ body { min-height: 100vh; }
 // 아래선에 그대로 붙어 있었다 — 위 0px / 아래 32px 로 한쪽으로 쏠려 있었다.
 // 제목은 위쪽 구역과 떨어지고 자기 내용(카드)에는 가까워야 한다.
 .post > article > h2 {
-  margin-top: 3.5rem;
+  // 3.5rem 은 넓은 화면에서 띠와 글 목록이 끊겨 보일 만큼 떨어졌다.
+  margin-top: 2rem;
   margin-bottom: 0;
 }
 
