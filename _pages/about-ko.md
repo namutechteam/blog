@@ -10,8 +10,8 @@ nav_order: 0
 hero: true
 hero_art: protein-hero.png
 tagline: >-
-  <span>AI 신약개발,</span>
-  <span>처음부터 끝까지</span>
+  <span>나무아이씨티의 AI 신약</span>
+  <span>이야기를 전합니다</span>
 selected_papers: false
 social: false
 

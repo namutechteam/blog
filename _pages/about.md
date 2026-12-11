@@ -10,8 +10,8 @@ nav_order: 0
 hero: true
 hero_art: protein-hero.png
 tagline: >-
-  <span>AI drug discovery,</span>
-  <span>end to end</span>
+  <span>Inside our</span>
+  <span>AI drug discovery lab</span>
 selected_papers: false
 social: false
 
